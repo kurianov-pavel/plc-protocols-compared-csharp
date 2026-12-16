@@ -12,11 +12,7 @@ This is the last sample of a series. The earlier ones go deeper into each protoc
 
 ## How the test works
 
-```
-            writes directly                      reads through a counting proxy
- Bench  ─────────────────────►  device  ◄──────  proxy  ◄──────  Bench reader
- driver                         (Docker)          (bytes, freeze)
-```
+![The test setup: one program, four devices, a counting proxy in front of each](images/architecture.png)
 
 - **Four devices, one line.** Each simulator holds the same ten Line 3 tags under its own addressing
   (see the table below). None of them runs a program: `Bench` plays the PLC and writes the values.
@@ -102,7 +98,15 @@ A run starts like this:
 
 ## Results
 
-See [results.md](results.md) for the numbers from my machine.
+See [results.md](results.md) for every number and the machine it ran on.
+
+![Latency per protocol](images/latency.png)
+
+![Fast changes and idle load](images/fast-and-idle.png)
+
+![A 10 s network freeze](images/freeze.png)
+
+The pictures are drawn by `images/src/draw.py` from the numbers in results.md (`pip install cairosvg`, then `python images/src/draw.py`).
 
 ## The projects
 
@@ -111,6 +115,7 @@ See [results.md](results.md) for the numbers from my machine.
 | `docker-compose.yml` | The four devices |
 | `docker/` | One folder per device image |
 | `src/Bench` | The driver, the four readers, the counting proxy and the reports |
+| `images/` | The pictures in this README and their source |
 | `src/ModbusDevice` | A Modbus TCP server with 17 holding registers, for the Modbus image |
 | `src/Bench/runs/` | The raw CSV of every run (not in git) |
 
