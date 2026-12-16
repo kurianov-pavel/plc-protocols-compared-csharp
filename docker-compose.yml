@@ -1,0 +1,24 @@
+# The four simulated devices. Each one holds the same ten Line 3 tags.
+# Start them with: docker compose up -d --build
+services:
+  plc:
+    build: docker/plc
+    container_name: plc
+    # --aa accepts every client certificate, --ut lets an anonymous client in,
+    # --nf loads the Line 3 tags. The path is relative on purpose (see docker/plc/Dockerfile).
+    command: ["--pn=50000", "--aa", "--ut", "--nf=sim/line3.json"]
+    ports: ["50000:50000"]
+  broker:
+    build: docker/broker
+    container_name: broker
+    ports: ["1883:1883"]
+  modbus:
+    build:
+      context: .
+      dockerfile: docker/modbus/Dockerfile
+    container_name: modbus
+    ports: ["5020:502"]
+  ab:
+    build: docker/ab
+    container_name: ab
+    ports: ["44818:44818"]

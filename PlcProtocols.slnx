@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bench/Bench.csproj" />
+    <Project Path="src/ModbusDevice/ModbusDevice.csproj" />
+  </Folder>
+</Solution>
